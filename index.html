@@ -12,12 +12,15 @@
         }
 
         body {
-            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
+            background: linear-gradient(135deg, #e2eafc 0%, #cddef7 100%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            font-weight: 450;
+            letter-spacing: -0.2px;
             color: #1a2c3e;
             padding: 24px 16px 48px;
-            line-height: 1.4;
+            line-height: 1.45;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
@@ -25,69 +28,76 @@
             margin: 0 auto;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(2px);
-            border-radius: 32px;
+        /* стеклянная карточка + тень */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(16px);
+            border-radius: 42px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.3) inset;
+            transition: all 0.25s ease;
         }
 
-        .header {
+        /* хедер тоже стеклянный */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 28px;
             display: flex;
             align-items: baseline;
             justify-content: space-between;
             flex-wrap: wrap;
-            margin-bottom: 28px;
-            background: rgba(255, 255, 255, 0.6);
-            padding: 12px 20px;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
         }
 
         h1 {
             font-size: 1.7rem;
             font-weight: 540;
-            background: linear-gradient(135deg, #2c3e66, #4a6fa5);
+            background: linear-gradient(135deg, #1f3a5f, #2f5688);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            letter-spacing: -0.3px;
         }
 
         .badge {
-            background: #eef2ff;
-            padding: 4px 12px;
-            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 60px;
             font-size: 0.7rem;
             font-weight: 500;
-            color: #2c4f7c;
+            color: #1c4b70;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
         }
 
         .status-dot {
             width: 10px;
             height: 10px;
             border-radius: 10px;
-            background: #3fb873;
+            background: #3bb873;
             display: inline-block;
-            box-shadow: 0 0 4px #3fb873;
+            box-shadow: 0 0 6px #3bb873;
         }
 
+        /* вкладки */
         .tabs {
             display: flex;
             gap: 8px;
             margin-bottom: 24px;
-            background: #ffffffcc;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
             padding: 6px;
-            border-radius: 48px;
-            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
         }
 
         .tab-btn {
@@ -96,16 +106,17 @@
             font-size: 0.9rem;
             font-weight: 500;
             padding: 8px 20px;
-            border-radius: 40px;
-            color: #4a627a;
+            border-radius: 60px;
+            color: #2a537a;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .tab-btn.active {
-            background: #ffffff;
-            color: #1e4b6e;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            color: #17456b;
+            box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.1);
         }
 
         .tab-pane {
@@ -120,7 +131,7 @@
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(6px);
+                transform: translateY(8px);
             }
             to {
                 opacity: 1;
@@ -129,8 +140,9 @@
         }
 
         .chat-log {
-            background: #ffffff;
-            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
             padding: 16px;
             height: 280px;
             overflow-y: auto;
@@ -138,12 +150,12 @@
             flex-direction: column;
             gap: 10px;
             margin-bottom: 14px;
-            box-shadow: inset 0 0 0 1px #f0f2f5, 0 2px 6px rgba(0,0,0,0.02);
+            box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.6), 0 2px 6px rgba(0,0,0,0.05);
         }
 
         .message {
             padding: 8px 14px;
-            border-radius: 24px;
+            border-radius: 28px;
             max-width: 86%;
             font-size: 0.85rem;
             line-height: 1.45;
@@ -151,25 +163,28 @@
         }
 
         .user-msg {
-            background: #eef3fc;
+            background: rgba(235, 245, 255, 0.7);
+            backdrop-filter: blur(4px);
             align-self: flex-end;
-            color: #1c3b5c;
+            color: #1a3f60;
             border-bottom-right-radius: 6px;
         }
 
         .dip-msg {
-            background: #f8fafd;
-            border-left: 3px solid #6d8fbb;
+            background: rgba(248, 250, 254, 0.7);
+            backdrop-filter: blur(4px);
+            border-left: 3px solid #6e8fbb;
             align-self: flex-start;
-            color: #2a4b74;
+            color: #1e476b;
         }
 
         .notification {
-            background: #eef2fa;
-            color: #1f5a3e;
+            background: rgba(225, 240, 250, 0.8);
+            backdrop-filter: blur(8px);
+            color: #23634a;
             font-size: 0.7rem;
             text-align: center;
-            padding: 5px 14px;
+            padding: 5px 16px;
             border-radius: 60px;
             width: fit-content;
             margin: 6px auto;
@@ -184,11 +199,12 @@
         }
 
         input, textarea {
-            background: #ffffff;
-            border: 1px solid #dce5ec;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 60px;
             padding: 12px 18px;
-            color: #1c3b5e;
+            color: #1f466b;
             font-size: 0.85rem;
             flex: 1;
             outline: none;
@@ -196,25 +212,28 @@
         }
 
         input:focus {
-            border-color: #6f9ad3;
+            border-color: #8fadd3;
+            background: rgba(255, 255, 255, 0.85);
         }
 
         button {
-            background: linear-gradient(105deg, #6f9ad3, #4f7cb0);
-            border: none;
+            background: linear-gradient(105deg, rgba(111, 154, 211, 0.8), rgba(79, 124, 176, 0.8));
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 60px;
-            padding: 0 24px;
+            padding: 0 26px;
             font-weight: 500;
             font-size: 0.85rem;
             color: white;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.1);
         }
 
         button:hover {
-            transform: scale(0.97);
+            transform: scale(0.96);
             background: linear-gradient(105deg, #5f8ac2, #3f6ca0);
+            box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.2);
         }
 
         .cmd-grid {
@@ -225,23 +244,26 @@
         }
 
         .cmd-btn {
-            background: #f0f4fa;
-            color: #2e577a;
+            background: rgba(240, 245, 250, 0.7);
+            backdrop-filter: blur(4px);
+            color: #265d83;
             padding: 8px 18px;
             font-size: 0.8rem;
             border-radius: 40px;
-            box-shadow: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 0.5px solid rgba(255,255,255,0.5);
         }
 
         .file-label {
-            background: #f0f4fa;
-            border: 1px solid #d0dfec;
-            border-radius: 48px;
+            background: rgba(240, 245, 250, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 60px;
             padding: 12px 20px;
             text-align: center;
             font-size: 0.85rem;
             font-weight: 480;
-            color: #2e577a;
+            color: #2a6088;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
@@ -251,7 +273,7 @@
         }
 
         .file-label:hover {
-            background: #e6edf5;
+            background: rgba(230, 240, 250, 0.8);
         }
 
         input[type="file"] {
@@ -265,29 +287,29 @@
 
         .double-buttons button {
             flex: 1;
-            background: #eef3fc;
-            color: #2a5c84;
-            box-shadow: none;
+            background: rgba(235, 245, 255, 0.7);
+            color: #28638b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
         .status-line {
             margin-top: 18px;
             font-size: 0.75rem;
-            color: #4f6f8f;
+            color: #456e91;
             text-align: center;
         }
 
         footer {
             text-align: center;
             font-size: 0.7rem;
-            color: #7e98b3;
+            color: #5e7f9b;
             margin-top: 32px;
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="header">
+    <div class="glass-header">
         <h1>⌨️ ДИП · CUBE</h1>
         <div class="badge"><span class="status-dot"></span> кубик в пути</div>
     </div>
@@ -300,21 +322,21 @@
 
     <!-- ЧАТ -->
     <div class="tab-pane active" id="tab-chat">
-        <div class="card">
+        <div class="glass-card">
             <div class="chat-log" id="chatLog"></div>
             <div class="input-row">
                 <input type="text" id="chatInput" placeholder="Написать кубику...">
                 <button id="sendChatBtn">→</button>
             </div>
             <div style="margin-top: 12px;">
-                <button id="refreshCubeStatusBtn" style="background:#eef3fc; color:#1f5c88;">Обновить статус</button>
+                <button id="refreshCubeStatusBtn" style="background: rgba(235,245,255,0.7); color:#1f5c88;">Обновить статус</button>
             </div>
         </div>
     </div>
 
     <!-- ФАЙЛЫ -->
     <div class="tab-pane" id="tab-files">
-        <div class="card">
+        <div class="glass-card">
             <div class="file-area">
                 <label class="file-label" id="fileLabel">
                     <span>📄</span> Выбрать файл
@@ -330,7 +352,7 @@
 
     <!-- КОМАНДЫ -->
     <div class="tab-pane" id="tab-cmd">
-        <div class="card">
+        <div class="glass-card">
             <div class="cmd-grid">
                 <button class="cmd-btn" data-cmd="status">статус</button>
                 <button class="cmd-btn" data-cmd="battery">батарея</button>
