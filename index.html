@@ -12,11 +12,12 @@
         }
 
         body {
-            background: #0b0e17;
+            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
-            color: #eef2ff;
+            color: #1a2c3e;
             padding: 24px 16px 48px;
             line-height: 1.4;
+            min-height: 100vh;
         }
 
         .container {
@@ -24,21 +25,35 @@
             margin: 0 auto;
         }
 
-        /* заголовок */
+        /* карточки */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
         .header {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
             flex-wrap: wrap;
             margin-bottom: 28px;
-            animation: fadeSlideDown 0.4s ease;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
 
         h1 {
             font-size: 1.7rem;
             font-weight: 540;
-            letter-spacing: -0.2px;
-            background: linear-gradient(135deg, #cddcff, #8aa4ff);
+            background: linear-gradient(135deg, #2c3e66, #4a6fa5);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
@@ -48,48 +63,58 @@
         }
 
         .badge {
-            background: #1a1f2e;
+            background: #eef2ff;
             padding: 4px 12px;
             border-radius: 30px;
             font-size: 0.7rem;
-            font-weight: 450;
-            color: #9ca3c0;
+            font-weight: 500;
+            color: #2c4f7c;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: #3fb873;
+            display: inline-block;
+            box-shadow: 0 0 4px #3fb873;
         }
 
         /* вкладки */
         .tabs {
             display: flex;
             gap: 8px;
-            border-bottom: 1px solid #22273b;
-            margin-bottom: 26px;
-            padding-bottom: 6px;
+            margin-bottom: 24px;
+            background: #ffffffcc;
+            padding: 6px;
+            border-radius: 48px;
+            backdrop-filter: blur(4px);
         }
 
         .tab-btn {
             background: none;
             border: none;
             font-size: 0.9rem;
-            font-weight: 480;
-            padding: 8px 18px;
+            font-weight: 500;
+            padding: 8px 20px;
             border-radius: 40px;
-            color: #9aa2c2;
+            color: #4a627a;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
         }
 
         .tab-btn.active {
-            background: #1d243c;
-            color: #d6e3ff;
-        }
-
-        .tab-btn:hover {
-            background: #141b2c;
-            color: #bfccff;
+            background: #ffffff;
+            color: #1e4b6e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .tab-pane {
             display: none;
-            animation: fadeUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: fadeUp 0.25s ease;
         }
 
         .tab-pane.active {
@@ -99,50 +124,26 @@
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(8px);
+                transform: translateY(6px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
-        }
-
-        @keyframes fadeSlideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* карточки */
-        .card {
-            background: #0f1220;
-            border: 1px solid #22273f;
-            border-radius: 32px;
-            padding: 20px;
-            margin-bottom: 20px;
-            transition: box-shadow 0.2s, transform 0.2s;
-        }
-
-        .card:hover {
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
         }
 
         /* чат */
         .chat-log {
-            background: #080b14;
-            border-radius: 24px;
-            padding: 14px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 16px;
             height: 280px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 10px;
             margin-bottom: 14px;
+            box-shadow: inset 0 0 0 1px #f0f2f5, 0 2px 6px rgba(0,0,0,0.02);
         }
 
         .message {
@@ -155,30 +156,30 @@
         }
 
         .user-msg {
-            background: #20273f;
+            background: #eef3fc;
             align-self: flex-end;
-            color: #eef2ff;
+            color: #1c3b5c;
             border-bottom-right-radius: 6px;
         }
 
         .dip-msg {
-            background: #111625;
-            border-left: 3px solid #7e95ff;
+            background: #f8fafd;
+            border-left: 3px solid #6d8fbb;
             align-self: flex-start;
-            color: #d1deff;
+            color: #2a4b74;
         }
 
         .notification {
-            background: #1e253c;
-            color: #bcc6f0;
-            font-size: 0.72rem;
+            background: #eef2fa;
+            color: #1f5a3e;
+            font-size: 0.7rem;
             text-align: center;
             padding: 5px 14px;
             border-radius: 60px;
             width: fit-content;
             margin: 6px auto;
             opacity: 0;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.2s;
         }
 
         .input-row {
@@ -188,23 +189,23 @@
         }
 
         input, textarea {
-            background: #0a0e1a;
-            border: 1px solid #2a2f48;
+            background: #ffffff;
+            border: 1px solid #dce5ec;
             border-radius: 60px;
             padding: 12px 18px;
-            color: #edf2ff;
+            color: #1c3b5e;
             font-size: 0.85rem;
             flex: 1;
             outline: none;
-            transition: border 0.2s;
+            transition: all 0.2s;
         }
 
-        input:focus, textarea:focus {
-            border-color: #6e88f0;
+        input:focus {
+            border-color: #6f9ad3;
         }
 
         button {
-            background: #2a3152;
+            background: linear-gradient(105deg, #6f9ad3, #4f7cb0);
             border: none;
             border-radius: 60px;
             padding: 0 24px;
@@ -213,16 +214,12 @@
             color: white;
             cursor: pointer;
             transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
         }
 
         button:hover {
-            background: #3a4370;
             transform: scale(0.97);
-        }
-
-        button:active {
-            background: #1e2544;
-            transform: scale(0.96);
+            background: linear-gradient(105deg, #5f8ac2, #3f6ca0);
         }
 
         .cmd-grid {
@@ -233,30 +230,25 @@
         }
 
         .cmd-btn {
-            background: #171e32;
-            border-radius: 40px;
+            background: #f0f4fa;
+            color: #2e577a;
             padding: 8px 18px;
             font-size: 0.8rem;
+            border-radius: 40px;
+            box-shadow: none;
         }
 
-        .file-area {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        /* стилизованная кнопка выбора файла */
         .file-label {
-            background: #12172a;
-            border: 1px solid #333b5c;
+            background: #f0f4fa;
+            border: 1px solid #d0dfec;
             border-radius: 48px;
             padding: 12px 20px;
             text-align: center;
             font-size: 0.85rem;
             font-weight: 480;
-            color: #cbd5ff;
+            color: #2e577a;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -264,9 +256,7 @@
         }
 
         .file-label:hover {
-            background: #1a213b;
-            border-color: #6e88f0;
-            transform: scale(0.98);
+            background: #e6edf5;
         }
 
         input[type="file"] {
@@ -276,25 +266,26 @@
         .double-buttons {
             display: flex;
             gap: 14px;
-            justify-content: space-between;
         }
 
         .double-buttons button {
             flex: 1;
-            background: #1b223b;
+            background: #eef3fc;
+            color: #2a5c84;
+            box-shadow: none;
         }
 
         .status-line {
             margin-top: 18px;
             font-size: 0.75rem;
-            color: #8d96bd;
+            color: #4f6f8f;
             text-align: center;
         }
 
         footer {
             text-align: center;
             font-size: 0.7rem;
-            color: #4f567a;
+            color: #7e98b3;
             margin-top: 32px;
         }
     </style>
@@ -303,17 +294,16 @@
 <div class="container">
     <div class="header">
         <h1>⌨️ ДИП · CUBE</h1>
-        <div class="badge">online</div>
+        <div class="badge"><span class="status-dot"></span> кубик в пути</div>
     </div>
 
     <div class="tabs">
         <button class="tab-btn active" data-tab="chat">Чат</button>
-        <button class="tab-btn" data-tab="logs">Логи</button>
         <button class="tab-btn" data-tab="files">Файлы</button>
         <button class="tab-btn" data-tab="cmd">Команды</button>
     </div>
 
-    <!-- Чат -->
+    <!-- ЧАТ -->
     <div class="tab-pane active" id="tab-chat">
         <div class="card">
             <div class="chat-log" id="chatLog"></div>
@@ -322,28 +312,12 @@
                 <button id="sendChatBtn">→</button>
             </div>
             <div style="margin-top: 12px;">
-                <button id="refreshCubeStatusBtn" style="background:#1f253e;">Обновить статус</button>
+                <button id="refreshCubeStatusBtn" style="background:#eef3fc; color:#1f5c88;">Обновить статус</button>
             </div>
         </div>
     </div>
 
-    <!-- Логи -->
-    <div class="tab-pane" id="tab-logs">
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
-                <span>📋 события</span>
-                <button id="refreshLogsBtn" style="background:#1f253e;">Обновить</button>
-            </div>
-            <div class="chat-log" id="logsArea" style="height: 300px;"></div>
-            <div class="cmd-grid">
-                <button class="cmd-btn" data-cmd="logs_today">сегодня</button>
-                <button class="cmd-btn" data-cmd="logs_errors">ошибки</button>
-                <button class="cmd-btn" data-cmd="logs_intruders">чужие</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Файлы -->
+    <!-- ФАЙЛЫ -->
     <div class="tab-pane" id="tab-files">
         <div class="card">
             <div class="file-area">
@@ -353,20 +327,18 @@
                 <input type="file" id="fileInput" accept=".pdf,.jpg,.png,.txt,.docx">
                 <div class="double-buttons">
                     <button id="showCubeFilesBtn">Файлы на кубике</button>
-                    <button id="showDeviceFilesBtn">Файлы на устройстве</button>
                 </div>
-                <button id="uploadFileBtn" style="background:#2a3262; width:100%;">⬆ Отправить</button>
+                <button id="uploadFileBtn" style="background: linear-gradient(105deg, #6f9ad3, #4f7cb0); width:100%;">⬆ Отправить</button>
             </div>
         </div>
     </div>
 
-    <!-- Команды -->
+    <!-- КОМАНДЫ -->
     <div class="tab-pane" id="tab-cmd">
         <div class="card">
             <div class="cmd-grid">
                 <button class="cmd-btn" data-cmd="status">статус</button>
                 <button class="cmd-btn" data-cmd="battery">батарея</button>
-                <button class="cmd-btn" data-cmd="uptime">аптайм</button>
                 <button class="cmd-btn" data-cmd="temperature">температура</button>
                 <button class="cmd-btn" data-cmd="clean_temp">очистить временные</button>
                 <button class="cmd-btn" data-cmd="reboot">перезагрузка</button>
@@ -375,21 +347,18 @@
             <div class="status-line" id="cmdAnswerArea">▶ команда будет отправлена кубику</div>
         </div>
     </div>
-    <footer>DeepSeek · интерфейс готов | кубик в пути</footer>
+    <footer>DeepSeek · панель управления · кубик в пути</footer>
 </div>
 
 <script>
-    // элементы
     const chatLog = document.getElementById('chatLog');
     const chatInput = document.getElementById('chatInput');
     const sendBtn = document.getElementById('sendChatBtn');
-    const logsArea = document.getElementById('logsArea');
-    const refreshLogsBtn = document.getElementById('refreshLogsBtn');
     const fileInput = document.getElementById('fileInput');
     const uploadBtn = document.getElementById('uploadFileBtn');
     const showCubeFilesBtn = document.getElementById('showCubeFilesBtn');
-    const showDeviceFilesBtn = document.getElementById('showDeviceFilesBtn');
     const refreshCubeStatusBtn = document.getElementById('refreshCubeStatusBtn');
+    const cmdAnswer = document.getElementById('cmdAnswerArea');
 
     function showNotification(text, isError = false) {
         const notif = document.createElement('div');
@@ -414,16 +383,16 @@
 
     function sendCubeCommand(cmd) {
         let reply = '';
-        if (cmd === 'status') reply = 'кубик в пути (ожидаем доставку)';
-        else if (cmd === 'battery') reply = 'заряд батареи: — (данные появятся после подключения)';
-        else if (cmd === 'temperature') reply = 'температура: 31°C (тест)';
+        if (cmd === 'status') reply = 'кубик в пути, ожидаем доставку (7–16 апреля)';
+        else if (cmd === 'battery') reply = 'заряд батареи: — (данные после подключения)';
+        else if (cmd === 'temperature') reply = 'температура: 32°C (датчик активируется)';
         else if (cmd === 'clean_temp') reply = 'временные файлы: чисто';
         else if (cmd === 'reboot') reply = 'перезагрузка (симуляция)';
         else if (cmd === 'shutdown') reply = 'выключение (симуляция)';
         else reply = `команда "${cmd}" принята.`;
 
         addPersistentMessage(`⚡ ${reply}`, false);
-        document.getElementById('cmdAnswerArea').innerText = `✓ ${reply}`;
+        cmdAnswer.innerText = `✓ ${reply}`;
         return reply;
     }
 
@@ -439,22 +408,10 @@
     refreshCubeStatusBtn.addEventListener('click', () => {
         addPersistentMessage('⟳ запрос статуса...', false);
         setTimeout(() => {
-            addPersistentMessage('📦 кубик ожидается 7–16 апреля. Панель активна', false);
+            addPersistentMessage('📦 кубик в пути (7–16 апреля). Панель активна', false);
             showNotification('статус: ожидание кубика');
         }, 400);
     });
-
-    function refreshLogs() {
-        logsArea.innerHTML = '<div class="message dip-msg">загрузка логов...</div>';
-        setTimeout(() => {
-            logsArea.innerHTML = `
-                <div class="message dip-msg">▸ 21.03 14:20 — панель управления запущена</div>
-                <div class="message dip-msg">▸ 21.03 12:10 — интерфейс обновлён</div>
-                <div class="message dip-msg">▸ 20.03 22:30 — создана первая версия</div>
-            `;
-        }, 280);
-    }
-    refreshLogsBtn.addEventListener('click', refreshLogs);
 
     uploadBtn.addEventListener('click', () => {
         if (!fileInput.files.length) {
@@ -468,12 +425,7 @@
 
     showCubeFilesBtn.addEventListener('click', () => {
         showNotification('запрос файлов на кубике');
-        addPersistentMessage('📁 на кубике: расписание, логи, настройки', false);
-    });
-
-    showDeviceFilesBtn.addEventListener('click', () => {
-        showNotification('файлы устройства — демо-режим');
-        addPersistentMessage('📱 функция будет активна после подключения кубика', false);
+        addPersistentMessage('📁 на кубике: расписание, логи, настройки (появятся после подключения)', false);
     });
 
     const cmdBtns = document.querySelectorAll('.cmd-btn');
@@ -484,7 +436,6 @@
         });
     });
 
-    // вкладки
     const tabs = document.querySelectorAll('.tab-btn');
     const panes = document.querySelectorAll('.tab-pane');
     tabs.forEach(tab => {
@@ -497,7 +448,6 @@
         });
     });
 
-    // стилизация кнопки выбора файла
     const fileLabel = document.getElementById('fileLabel');
     fileLabel.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', () => {
@@ -508,8 +458,7 @@
         }
     });
 
-    refreshLogs();
-    addPersistentMessage('интерфейс готов. Ожидаем кубик.', false);
+    addPersistentMessage('✨ панель готова. Кубик в пути (7–16 апреля).', false);
 </script>
 </body>
 </html>
