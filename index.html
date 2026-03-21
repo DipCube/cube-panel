@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Дип · Статус кубика</title>
+    <title>Дип · Управление кубиком</title>
     <style>
         * {
             margin: 0;
@@ -12,304 +12,328 @@
         }
 
         body {
-            background: #0f0f12;
+            background: #05060a;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            font-weight: 450;
-            color: #eef2ff;
-            padding: 24px 16px 48px;
-            line-height: 1.4;
+            color: #f0f2ff;
             min-height: 100vh;
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        /* карточки — чёрный стиль */
-        .card {
-            background: #111215;
-            border-radius: 32px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border: 0.5px solid #282c34;
-            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6);
-        }
-
-        .header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-            padding: 8px 0;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 580;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #f0f3ff, #c0cbef);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .badge {
-            background: #1a1d27;
-            padding: 4px 14px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            color: #b9c7e0;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: #3fb873;
-            border-radius: 10px;
-            display: inline-block;
-            margin-right: 6px;
-            box-shadow: 0 0 4px #3fb873;
-        }
-
-        /* вкладки */
-        .tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 24px;
-            background: #0b0d12;
-            padding: 5px;
-            border-radius: 48px;
-        }
-
-        .tab-btn {
-            background: none;
-            border: none;
-            font-size: 0.9rem;
-            font-weight: 480;
-            padding: 8px 24px;
-            border-radius: 40px;
-            color: #9aa3c0;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .tab-btn.active {
-            background: #1e212e;
-            color: white;
-        }
-
-        .tab-pane {
-            display: none;
-            animation: fade 0.2s ease;
-        }
-
-        .tab-pane.active {
-            display: block;
-        }
-
-        @keyframes fade {
-            from { opacity: 0; transform: translateY(6px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        /* шкала заряда / температура */
-        .status-row {
-            margin-bottom: 28px;
-        }
-        .status-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            margin-bottom: 6px;
-            color: #b9c7e0;
-        }
-        .progress-bar {
-            background: #1f232f;
-            border-radius: 40px;
-            height: 8px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: #d0dcff;
-            border-radius: 40px;
-        }
-
-        /* сетка команд (только иконки) */
-        .cmd-grid-icon {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: space-between;
-            margin-top: 16px;
-        }
-        .cmd-icon-btn {
-            background: #171a24;
-            border: 0.5px solid #2c3142;
-            border-radius: 60px;
-            padding: 12px;
-            width: 60px;
-            height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.9rem;
-            cursor: pointer;
-            transition: 0.2s;
-            color: #cbd5ff;
-        }
-        .cmd-icon-btn:hover {
-            background: #252b3c;
-            transform: scale(0.94);
-        }
-        .tooltip-label {
-            font-size: 0.65rem;
-            text-align: center;
-            margin-top: 6px;
-            color: #8b97b9;
-            opacity: 0;
-            transition: 0.2s;
-        }
-        .cmd-icon-wrapper {
-            text-align: center;
-            width: 70px;
-        }
-        .cmd-icon-wrapper:hover .tooltip-label {
-            opacity: 1;
+            padding: 20px;
         }
 
-        /* файлы */
-        .file-label {
-            background: #1a1e2a;
+        /* основной контейнер с фиолетовым градиентом */
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(145deg, #0b0c18 0%, #11142c 100%);
+            border-radius: 56px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(120, 100, 200, 0.25);
+        }
+
+        /* сетка: слева меню, справа контент */
+        .dashboard {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        /* левое меню (вертикальные вкладки) */
+        .sidebar {
+            flex: 0 0 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .menu-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(30, 30, 60, 0.6);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(160, 130, 255, 0.3);
+        }
+
+        .menu-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #b9b3ff;
+            stroke-width: 1.6;
+            fill: none;
+        }
+
+        .menu-icon.active {
+            background: #6c5ce7;
+            border-color: #b9a9ff;
+            box-shadow: 0 0 12px #6c5ce7;
+        }
+
+        .menu-icon.active svg {
+            stroke: white;
+        }
+
+        /* правая область (контент) */
+        .main-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        /* заголовок-логотип (при первом открытии) */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(125deg, #d9c8ff, #8f7cf0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #b4ace0;
+            margin-top: 16px;
+        }
+
+        /* карточки контента */
+        .content-card {
+            animation: fadeSlide 0.3s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* стили для шкал */
+        .status-block {
+            margin-bottom: 42px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbc3ff;
+        }
+
+        .progress-bar-big {
+            background: #1e1e36;
+            border-radius: 40px;
+            height: 18px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px #00000030;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #a28eff, #6c5ce7);
+            border-radius: 40px;
+            transition: width 0.3s;
+        }
+
+        /* сетка команд иконки */
+        .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 24px;
+            justify-content: center;
+        }
+
+        .cmd-icon {
+            text-align: center;
+            width: 85px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .cmd-icon svg {
+            width: 46px;
+            height: 46px;
+            stroke: #ccc5ff;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .cmd-icon:hover svg {
+            stroke: #b7a6ff;
+            transform: scale(1.02);
+        }
+
+        .cmd-label {
+            font-size: 0.7rem;
+            margin-top: 8px;
+            color: #9990cf;
+        }
+
+        /* файлы и чат */
+        .file-zone {
+            background: #0f1022;
+            border-radius: 40px;
+            padding: 20px;
+            border: 1px solid #2a2460;
+        }
+
+        .fake-button {
+            background: #212246;
             border-radius: 60px;
             padding: 12px;
             text-align: center;
             cursor: pointer;
-            color: #cdd6ff;
-            border: 0.5px solid #2b3143;
-        }
-        input[type="file"] { display: none; }
-        .double-buttons {
-            display: flex;
-            gap: 12px;
-            margin: 12px 0;
-        }
-        .double-buttons button, .upload-btn {
-            background: #1a1e2a;
-            border: none;
-            border-radius: 60px;
-            padding: 12px;
-            color: white;
-            width: 100%;
-            cursor: pointer;
+            margin: 8px 0;
             font-weight: 500;
         }
 
-        .chat-log {
-            background: #0b0d13;
-            border-radius: 28px;
-            padding: 14px;
+        .chat-area {
+            background: #0b0c1a;
+            border-radius: 32px;
+            padding: 16px;
             height: 260px;
             overflow-y: auto;
-            margin-bottom: 12px;
         }
-        .message {
-            background: #181d2b;
-            border-radius: 20px;
-            padding: 8px 12px;
+
+        .chat-message {
+            background: #151a30;
+            border-radius: 24px;
+            padding: 8px 14px;
             margin-bottom: 8px;
-            font-size: 0.8rem;
         }
-        .user-msg { background: #2a2f42; text-align: right; }
-        .input-row {
+
+        .input-line {
             display: flex;
             gap: 10px;
+            margin-top: 12px;
         }
+
         input {
-            background: #0f121c;
-            border: 1px solid #292e42;
+            background: #181d34;
+            border: 1px solid #322e66;
             border-radius: 60px;
             padding: 12px;
             flex: 1;
             color: white;
         }
+
+        button {
+            background: #6c5ce7;
+            border: none;
+            border-radius: 60px;
+            padding: 0 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* скрытые вкладки */
+        .hidden-pane {
+            display: none;
+        }
+
         footer {
-            font-size: 0.7rem;
             text-align: center;
-            color: #5f6a8a;
-            margin-top: 32px;
+            font-size: 0.7rem;
+            color: #5b5480;
+            margin-top: 28px;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>DIP · CUBE</h1>
-        <div class="badge"><span class="status-dot"></span> online</div>
-    </div>
-
-    <div class="tabs">
-        <button class="tab-btn active" data-tab="status">Статус</button>
-        <button class="tab-btn" data-tab="cmd">Команды</button>
-        <button class="tab-btn" data-tab="files">Файлы</button>
-        <button class="tab-btn" data-tab="chat">Чат</button>
-    </div>
-
-    <!-- СТАТУС -->
-    <div class="tab-pane active" id="tab-status">
-        <div class="card">
-            <div class="status-row">
-                <div class="status-label"><span>🔋 Заряд</span><span id="batteryPercent">72%</span></div>
-                <div class="progress-bar"><div class="progress-fill" id="batteryFill" style="width: 72%;"></div></div>
+<div class="app">
+    <div class="dashboard">
+        <!-- левое меню иконки -->
+        <div class="sidebar">
+            <div class="menu-icon active" data-tab="hero">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
-            <div class="status-row">
-                <div class="status-label"><span>🌡️ Температура</span><span>32°C</span></div>
-                <div class="progress-bar"><div class="progress-fill" style="width: 48%; background: #7f9fcf;"></div></div>
+            <div class="menu-icon" data-tab="status">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M3 12h4l2 7 4-14 2 5h4"/></svg>
             </div>
-            <div class="status-row">
-                <div class="status-label"><span>⏱️ Активность</span><span>87%</span></div>
-                <div class="progress-bar"><div class="progress-fill" style="width: 87%; background: #8caddb;"></div></div>
+            <div class="menu-icon" data-tab="commands">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M10 9l-6 5 6 5M14 9l6 5-6 5"/></svg>
+            </div>
+            <div class="menu-icon" data-tab="files">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 4h16v16H4zM9 8h6M9 12h6M9 16h4"/></svg>
+            </div>
+            <div class="menu-icon" data-tab="chat">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </div>
         </div>
-    </div>
 
-    <!-- КОМАНДЫ (только иконки) -->
-    <div class="tab-pane" id="tab-cmd">
-        <div class="card">
-            <div class="cmd-grid-icon">
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="status">⚡</div><div class="tooltip-label">статус</div></div>
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="battery">🔋</div><div class="tooltip-label">батарея</div></div>
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="temperature">🌡️</div><div class="tooltip-label">темп.</div></div>
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="clean_temp">🧹</div><div class="tooltip-label">очистка</div></div>
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="reboot">🔄</div><div class="tooltip-label">перезагр.</div></div>
-                <div class="cmd-icon-wrapper"><div class="cmd-icon-btn" data-cmd="shutdown">🔌</div><div class="tooltip-label">выкл.</div></div>
+        <!-- правая панель контента -->
+        <div class="main-content">
+            <!-- титульный экран (лого) -->
+            <div id="hero-pane" class="content-card">
+                <div class="hero">
+                    <h1>DIP · CUBE</h1>
+                    <p>панель управления</p>
+                </div>
             </div>
-            <div class="status-line" id="cmdAnswerArea" style="margin-top: 24px; font-size:0.75rem;">▶ команда</div>
-        </div>
-    </div>
 
-    <!-- ФАЙЛЫ -->
-    <div class="tab-pane" id="tab-files">
-        <div class="card">
-            <label class="file-label" id="fileLabel">📄 Выбрать файл</label>
-            <input type="file" id="fileInput">
-            <div class="double-buttons">
-                <button id="showCubeFilesBtn">📦 Файлы на кубике</button>
+            <!-- статус: шкалы -->
+            <div id="status-pane" class="content-card hidden-pane">
+                <div class="status-block">
+                    <div class="status-header"><span>🔋 заряд батареи</span><span id="batVal">72%</span></div>
+                    <div class="progress-bar-big"><div class="progress-fill" id="batFill" style="width:72%"></div></div>
+                </div>
+                <div class="status-block">
+                    <div class="status-header"><span>🌡️ температура</span><span>32°C</span></div>
+                    <div class="progress-bar-big"><div class="progress-fill" style="width:48%; background:#8770f0"></div></div>
+                </div>
+                <div class="status-block">
+                    <div class="status-header"><span>⚡ активность</span><span>87%</span></div>
+                    <div class="progress-bar-big"><div class="progress-fill" style="width:87%; background:#ab96ff"></div></div>
+                </div>
             </div>
-            <button class="upload-btn" id="uploadFileBtn">⬆ Отправить</button>
-        </div>
-    </div>
 
-    <!-- ЧАТ -->
-    <div class="tab-pane" id="tab-chat">
-        <div class="card">
-            <div class="chat-log" id="chatLog"></div>
-            <div class="input-row">
-                <input type="text" id="chatInput" placeholder="команда...">
-                <button id="sendChatBtn">→</button>
+            <!-- команды (иконки) -->
+            <div id="commands-pane" class="content-card hidden-pane">
+                <div class="icon-grid">
+                    <div class="cmd-icon" data-cmd="status"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" stroke="currentColor"/></svg><div class="cmd-label">статус</div></div>
+                    <div class="cmd-icon" data-cmd="battery"><svg viewBox="0 0 24 24"><path d="M7 8h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM20 11h2v2h-2" stroke="currentColor"/></svg><div class="cmd-label">батарея</div></div>
+                    <div class="cmd-icon" data-cmd="temperature"><svg viewBox="0 0 24 24"><path d="M12 4v6M12 14v2M9 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0z" stroke="currentColor"/></svg><div class="cmd-label">темп.</div></div>
+                    <div class="cmd-icon" data-cmd="clean_temp"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6v12M15 6v12" stroke="currentColor"/></svg><div class="cmd-label">очистка</div></div>
+                    <div class="cmd-icon" data-cmd="reboot"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8m0 2V2m4 4h4" stroke="currentColor"/></svg><div class="cmd-label">перезагр.</div></div>
+                    <div class="cmd-icon" data-cmd="shutdown"><svg viewBox="0 0 24 24"><path d="M12 4v8M6 16a8 8 0 1 0 12 0" stroke="currentColor"/></svg><div class="cmd-label">выкл.</div></div>
+                </div>
+                <div id="cmdAnswer" style="margin-top:28px; text-align:center; color:#9d93e6; font-size:0.75rem;">▶ команда</div>
+            </div>
+
+            <!-- файлы -->
+            <div id="files-pane" class="content-card hidden-pane">
+                <div class="file-zone">
+                    <div class="fake-button" id="fileSelectBtn">📄 выбрать файл</div>
+                    <input type="file" id="fileInputHidden" style="display:none">
+                    <div class="fake-button" id="showCubeFilesBtn">📦 файлы на кубике</div>
+                    <div class="fake-button" id="uploadFileBtn" style="background:#6c5ce7;">⬆ отправить</div>
+                </div>
+            </div>
+
+            <!-- чат -->
+            <div id="chat-pane" class="content-card hidden-pane">
+                <div class="file-zone">
+                    <div class="chat-area" id="chatLog"></div>
+                    <div class="input-line">
+                        <input type="text" id="chatInput" placeholder="команда кубику...">
+                        <button id="sendChatBtn">→</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -317,72 +341,72 @@
 </div>
 
 <script>
+    const panes = {
+        hero: document.getElementById('hero-pane'),
+        status: document.getElementById('status-pane'),
+        commands: document.getElementById('commands-pane'),
+        files: document.getElementById('files-pane'),
+        chat: document.getElementById('chat-pane')
+    };
+    const menuIcons = document.querySelectorAll('.menu-icon');
+    function showPane(paneId) {
+        Object.values(panes).forEach(p => p.classList.add('hidden-pane'));
+        panes[paneId].classList.remove('hidden-pane');
+        menuIcons.forEach(icon => icon.classList.remove('active'));
+        document.querySelector(`.menu-icon[data-tab="${paneId}"]`).classList.add('active');
+    }
+    menuIcons.forEach(icon => {
+        icon.addEventListener('click', () => {
+            const tab = icon.getAttribute('data-tab');
+            if (tab && panes[tab]) showPane(tab);
+        });
+    });
+    // симуляция команд
+    function cmdReply(msg) {
+        const cmdDiv = document.getElementById('cmdAnswer');
+        if (cmdDiv) cmdDiv.innerText = `✓ ${msg}`;
+    }
+    document.querySelectorAll('.cmd-icon').forEach(el => {
+        el.addEventListener('click', () => {
+            const cmd = el.getAttribute('data-cmd');
+            if (!cmd) return;
+            if (cmd === 'status') cmdReply('кубик в пути (7–16 апр)');
+            else if (cmd === 'battery') cmdReply('заряд 72% (симуляция)');
+            else if (cmd === 'temperature') cmdReply('32°C');
+            else if (cmd === 'clean_temp') cmdReply('временные файлы очищены');
+            else if (cmd === 'reboot') cmdReply('перезагрузка (симуляция)');
+            else if (cmd === 'shutdown') cmdReply('выключение');
+        });
+    });
+    // чат
     const chatLog = document.getElementById('chatLog');
     const chatInput = document.getElementById('chatInput');
     const sendBtn = document.getElementById('sendChatBtn');
-    const fileInput = document.getElementById('fileInput');
-    const uploadBtn = document.getElementById('uploadFileBtn');
-    const showCubeFilesBtn = document.getElementById('showCubeFilesBtn');
-    const cmdAnswer = document.getElementById('cmdAnswerArea');
-
-    function addMessage(text, isUser = false) {
-        const msg = document.createElement('div');
-        msg.className = `message ${isUser ? 'user-msg' : ''}`;
-        msg.innerText = text;
-        chatLog.appendChild(msg);
+    function addMsg(text, isUser = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-message';
+        msgDiv.style.background = isUser ? '#2f2b60' : '#1e1c44';
+        msgDiv.innerText = text;
+        chatLog.appendChild(msgDiv);
         chatLog.scrollTop = chatLog.scrollHeight;
     }
-
-    function sendCubeCommand(cmd) {
-        let reply = '';
-        if (cmd === 'status') reply = 'статус: кубик в пути';
-        else if (cmd === 'battery') reply = 'заряд: 72% (симуляция)';
-        else if (cmd === 'temperature') reply = 'температура: 32°C';
-        else if (cmd === 'clean_temp') reply = 'временные файлы очищены';
-        else if (cmd === 'reboot') reply = 'перезагрузка...';
-        else if (cmd === 'shutdown') reply = 'выключение';
-        else reply = `команда "${cmd}" принята`;
-
-        addMessage(`⚡ ${reply}`);
-        cmdAnswer.innerText = `✓ ${reply}`;
-    }
-
     sendBtn.addEventListener('click', () => {
-        let text = chatInput.value.trim();
-        if (!text) return;
-        addMessage(text, true);
+        const t = chatInput.value.trim();
+        if (!t) return;
+        addMsg(t, true);
         chatInput.value = '';
-        addMessage(`✓ команда передана`);
+        addMsg(`✓ команда передана`);
     });
-
-    uploadBtn.addEventListener('click', () => {
-        if (!fileInput.files.length) return addMessage(`❌ выберите файл`);
-        addMessage(`📎 файл "${fileInput.files[0].name}" отправлен`);
+    // файлы
+    const fileInput = document.getElementById('fileInputHidden');
+    document.getElementById('fileSelectBtn').addEventListener('click', () => fileInput.click());
+    document.getElementById('uploadFileBtn').addEventListener('click', () => {
+        if (!fileInput.files.length) addMsg('❌ выберите файл');
+        else addMsg(`📎 файл "${fileInput.files[0].name}" отправлен`);
     });
-
-    showCubeFilesBtn.addEventListener('click', () => addMessage(`📁 на кубике: расписание, логи, настройки`));
-
-    document.querySelectorAll('.cmd-icon-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const cmd = btn.getAttribute('data-cmd');
-            if (cmd) sendCubeCommand(cmd);
-        });
-    });
-
-    const tabs = document.querySelectorAll('.tab-btn');
-    const panes = document.querySelectorAll('.tab-pane');
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.getAttribute('data-tab');
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            panes.forEach(p => p.classList.remove('active'));
-            document.getElementById(`tab-${target}`).classList.add('active');
-        });
-    });
-
-    document.getElementById('fileLabel').addEventListener('click', () => fileInput.click());
-    addMessage(`✨ панель готова. Кубик в пути.`);
+    document.getElementById('showCubeFilesBtn').addEventListener('click', () => addMsg('📁 на кубике: расписание, логи, настройки'));
+    // начальное состояние: показываем титульный экран
+    showPane('hero');
 </script>
 </body>
 </html>
