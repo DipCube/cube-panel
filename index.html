@@ -119,7 +119,9 @@ const API_URL = "https://api.deepseek.com/v1/chat/completions";
 
 async function sendToDeepSeek(command) {
     try {
-        const response = await fetch(API_URL, {
+        // Используем CORS-прокси
+        const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(API_URL);
+        const response = await fetch(proxyUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
