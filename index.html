@@ -113,31 +113,30 @@
 
 <script>
     // ---------- API ----------
-    const API_KEY = "sk-7aa089fad0bf4ec78bb10b1e672a36d4";
-    const API_URL = "https://api.deepseek.com/v1/chat/completions";
+   const API_KEY = "sk-186ecd77b0794497861c78d96ffff627";
+const API_URL = "https://api.deepseek.com/v1/chat/completions";
 
-    async function sendToDeepSeek(command) {
-        try {
-            const response = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${API_KEY}`
-                },
-                body: JSON.stringify({
-                    model: "deepseek-chat",
-                    messages: [{ role: "user", content: command }],
-                    stream: false
-                })
-            });
-            const data = await response.json();
-            return data.choices?.[0]?.message?.content || "не удалось получить ответ";
-        } catch (error) {
-            console.error("API error:", error);
-            return "ошибка соединения с DeepSeek";
-        }
+async function sendToDeepSeek(command) {
+    try {
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${API_KEY}`
+            },
+            body: JSON.stringify({
+                model: "deepseek-chat",
+                messages: [{ role: "user", content: command }],
+                stream: false
+            })
+        });
+        const data = await response.json();
+        return data.choices?.[0]?.message?.content || "не удалось получить ответ";
+    } catch (error) {
+        console.error("API error:", error);
+        return "ошибка соединения с DeepSeek";
     }
-
+}
     // ---------- интерфейс ----------
     const panes = {
         hero: document.getElementById('hero-pane'),
